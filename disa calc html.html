@@ -1,0 +1,739 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;The True Cost of Workplace Misconduct &amp; Reputational Risk&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f5f7fa;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: box-shadow 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.input-label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.875rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1f2a44;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.input-description {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: -0.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type="range"] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(to right, #3b82f6 0%, #3b82f6 var(--value, 0%), #e5e7eb var(--value, 0%), #e5e7eb 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type="range"]::-webkit-slider-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 4px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type="range"]::-webkit-slider-thumb:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type="range"]::-moz-range-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 4px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type=number]::-webkit-inner-spin-button,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type=number]::-webkit-outer-spin-button {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-appearance: none;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type=number] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-moz-appearance: textfield;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.result-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 4px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 9999px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 9999px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: width 0.5s ease-out, background-color 0.5s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes slideIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-slide {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: slideIn 0.5s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: background-color 0.2s ease, transform 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.info-panel {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4b5563;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto px-4 py-8 max-w-5xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-2xl sm:text-3xl font-bold text-gray-900"&gt;The True Cost of Workplace Misconduct &amp; Reputational Risk&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="mt-4 text-xl font-semibold text-gray-700"&gt;DISA&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="mt-2 text-sm text-gray-600 max-w-xl mx-auto"&gt;An ROI Calculator for Social Media Screening&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;main class="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="md:col-span-2 space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-red-500 font-bold"&gt;Step 1:&lt;/span&gt; Assess Your Organization's Risk</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="annualHiresInput" class="input-label"&gt;Annual Screens&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="input-description"&gt;Total number of candidate screenings per year (new hires and rescreens).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="range" id="annualHiresSlider" min="0" max="50000" step="100" value="0" class="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="number" id="annualHiresInput" min="0" max="50000" step="100" value="0" class="w-28 p-2 rounded-md border border-gray-300 text-right text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="flagRateInput" class="input-label"&gt;Candidates Flagged for Misconduct (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="input-description"&gt;The percentage of candidates flagged with potential misconduct that requires review.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="range" id="flagRateSlider" min="0" max="20" step="0.5" value="0" class="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center border border-gray-300 rounded-md p-2 w-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="number" id="flagRateInput" min="0" max="20" step="0.5" value="0" class="w-full text-right text-sm bg-transparent border-none focus:ring-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="mt-2 text-sm font-medium text-gray-800 bg-blue-50 p-2 rounded-md text-center"&gt;Equals an estimated &lt;strong id="flaggedCandidatesText" class="text-blue-600 text-base"&gt;0 flagged candidates&lt;/strong&gt; annually.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="disqualificationRateInput" class="input-label"&gt;Disqualification Rate (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="input-description"&gt;Percentage of *flagged* candidates who are ultimately disqualified.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="range" id="disqualificationRateSlider" min="0" max="100" step="5" value="0" class="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center border border-gray-300 rounded-md p-2 w-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="number" id="disqualificationRateInput" min="0" max="100" step="5" value="0" class="w-full text-right text-sm bg-transparent border-none focus:ring-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="mt-2 text-sm font-medium text-gray-800 bg-blue-50 p-2 rounded-md text-center"&gt;Leads to &lt;strong id="disqualifiedHiresText" class="text-blue-600 text-base"&gt;0 avoided hires&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="costBadHireInput" class="input-label"&gt;Financial Impact of a Single Bad Hire ($)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;p class="input-description"&gt;The total financial impact of one problematic hire, including turnover, legal, and productivity losses.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="range" id="costBadHireSlider" min="0" max="1000000" step="1000" value="0" class="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center border border-gray-300 rounded-md p-2 w-28"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;$&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="number" id="costBadHireInput" min="0" max="1000000" step="0.01" value="0" class="w-full text-right text-sm bg-transparent border-none focus:ring-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="info-panel mt-2 space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;p class="font-semibold"&gt;This cost is a composite of direct and indirect expenses:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;ul class="list-disc list-inside text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                   </span>&lt;li&gt;&lt;strong&gt;Turnover Costs:&lt;/strong&gt; Can be &lt;strong&gt;1.5-2x&lt;/strong&gt; an employee's annual salary. &lt;span class="text-gray-500"&gt;(Gallup)&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                   </span>&lt;li&gt;&lt;strong&gt;Misconduct &amp; Lost Productivity:&lt;/strong&gt; U.S. businesses lose billions annually to employee misconduct. &lt;span class="text-gray-500"&gt;(Ethics &amp; Compliance Initiative)&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                   </span>&lt;li&gt;&lt;strong&gt;Legal Expenses:&lt;/strong&gt; The average cost of an employee lawsuit is &lt;strong&gt;$160,000&lt;/strong&gt; for a settlement. &lt;span class="text-gray-500"&gt;(Hiscox)&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                   </span>&lt;li&gt;&lt;strong&gt;PR &amp; Brand Damage:&lt;/strong&gt; A single negative event can cost a company millions in market value and consumer trust.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-purple-600 font-bold"&gt;Step 2:&lt;/span&gt; Calculate Your Investment</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="costPerScreenInput" class="input-label"&gt;Cost Per Screen ($)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="input-description"&gt;The investment required to screen a single candidate.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="range" id="costPerScreenSlider" min="0" max="500" step="1" value="0" class="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center border border-gray-300 rounded-md p-2 w-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;$&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="number" id="costPerScreenInput" min="0" max="500" step="0.01" value="0" class="w-full text-right text-sm bg-transparent border-none focus:ring-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="annualFeeInput" class="input-label"&gt;Annual Fees ($)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="input-description"&gt;Any fixed annual costs for the screening service or platform.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="range" id="annualFeeSlider" min="0" max="50000" step="100" value="0" class="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center border border-gray-300 rounded-md p-2 w-28"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;$&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="number" id="annualFeeInput" min="0" max="50000" step="0.01" value="0" class="w-full text-right text-sm bg-transparent border-none focus:ring-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="md:col-span-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="sticky top-8 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="result-card text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-sm font-semibold text-gray-700"&gt;Annual Financial Risk&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="annualRiskResult" class="text-2xl font-bold text-orange-600 mt-1 animate-slide"&gt;$0.00&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="result-card text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-sm font-semibold text-gray-700"&gt;Screening Investment&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="totalInvestment" class="text-2xl font-bold text-blue-600 mt-1 animate-slide"&gt;$0.00&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="result-card text-center bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-sm font-semibold text-gray-700"&gt;Net Savings&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="netSavingsResult" class="text-2xl font-bold text-green-600 mt-1 animate-slide"&gt;$0.00&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-xs text-gray-600 mt-1 text-center"&gt;Risk mitigated by avoiding &lt;strong id="hiresAvoidedDisplay"&gt;0&lt;/strong&gt; bad hires.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="result-card bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex-grow pr-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-sm font-semibold text-gray-700 mb-2"&gt;Return on Investment (ROI)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="progress-bar-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div id="roiProgressBar" class="progress-bar bg-red-600" style="width: 0%;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex-shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p id="roiResult" class="text-2xl font-bold animate-slide text-red-600"&gt;0.00%&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;h3 class="text-sm font-semibold text-gray-700 mb-3"&gt;Report Personalization (Required for PDF)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;input type="text" id="firstNameInput" placeholder="First Name" class="w-full p-2 text-sm border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;input type="text" id="lastNameInput" placeholder="Last Name" class="w-full p-2 text-sm border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;input type="text" id="companyInput" placeholder="Company Name" class="w-full p-2 text-sm border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;p id="pdfError" class="text-xs text-red-600 text-center h-4"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-3 pt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="generatePdfBtn" class="w-full bg-blue-600 text-white text-sm font-medium py-2 rounded-md hover:bg-blue-700 flex items-center justify-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"&gt;&lt;/path&gt;&lt;polyline points="14 2 14 8 20 8"&gt;&lt;/polyline&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Download PDF Report</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="exportCsvBtn" class="w-full bg-gray-100 text-gray-700 text-sm font-medium py-2 rounded-md hover:bg-gray-200 flex items-center justify-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"&gt;&lt;/path&gt;&lt;polyline points="14 2 14 8 20 8"&gt;&lt;/polyline&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Export to CSV</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="resetBtn" class="w-full bg-white text-gray-600 text-sm font-medium py-2 rounded-md border border-gray-300 hover:bg-gray-50"&gt;Reset&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;footer class="text-center mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-gray-500 italic"&gt;For demonstration and estimation purposes only. The accuracy of this calculator is not guaranteed.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/footer&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;canvas id="pdfChartCanvas" width="400" height="200" style="display: none;"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const { jsPDF } = window.jspdf;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const formatCurrency = (amount) =&gt; new Intl.NumberFormat('en-US', {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>style: 'currency',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>currency: 'USD',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>minimumFractionDigits: 2,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>maximumFractionDigits: 2<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).format(amount);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const calculateROI = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualHires = parseFloat(document.getElementById('annualHiresInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flagRatePercent = parseFloat(document.getElementById('flagRateInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const costBadHire = parseFloat(document.getElementById('costBadHireInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const disqualificationRatePercent = parseFloat(document.getElementById('disqualificationRateInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const costPerScreen = parseFloat(document.getElementById('costPerScreenInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualFee = parseFloat(document.getElementById('annualFeeInput').value) || 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flagRate = flagRatePercent / 100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const disqualificationRate = disqualificationRatePercent / 100;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flaggedCandidates = Math.round(annualHires * flagRate);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const hiresAvoided = Math.round(flaggedCandidates * disqualificationRate);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualRisk = hiresAvoided * costBadHire;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const totalInvestment = (annualHires * costPerScreen) + annualFee;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let netSavings = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let roi = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (totalInvestment &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netSavings = annualRisk - totalInvestment;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roi = (netSavings / totalInvestment) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const elementsToAnimate = ['annualRiskResult', 'totalInvestment', 'netSavingsResult', 'roiResult'];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>elementsToAnimate.forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const el = document.getElementById(id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>el.classList.remove('animate-slide');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>void el.offsetWidth;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>el.classList.add('animate-slide');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('flaggedCandidatesText').textContent = `${flaggedCandidates} flagged candidates`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('disqualifiedHiresText').textContent = `${hiresAvoided} avoided hires`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('hiresAvoidedDisplay').textContent = hiresAvoided;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('annualRiskResult').textContent = formatCurrency(annualRisk);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('totalInvestment').textContent = formatCurrency(totalInvestment);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const netSavingsResultEl = document.getElementById('netSavingsResult');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>netSavingsResultEl.textContent = formatCurrency(netSavings);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (netSavings &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netSavingsResultEl.classList.remove('text-green-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netSavingsResultEl.classList.add('text-red-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netSavingsResultEl.classList.remove('text-red-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netSavingsResultEl.classList.add('text-green-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const roiResultEl = document.getElementById('roiResult');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>roiResultEl.textContent = `${roi.toFixed(2)}%`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const roiProgressBar = document.getElementById('roiProgressBar');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const roiForBar = Math.min(Math.max(roi, 0), 500);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const progressBarWidth = roi &gt; 0 ? (roiForBar / 500) * 100 : 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (netSavings &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiResultEl.classList.remove('text-green-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiResultEl.classList.add('text-red-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiProgressBar.classList.remove('bg-green-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiProgressBar.classList.add('bg-red-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiProgressBar.style.width = '100%';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiResultEl.classList.remove('text-red-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiResultEl.classList.add('text-green-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiProgressBar.classList.remove('bg-red-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiProgressBar.classList.add('bg-green-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roiProgressBar.style.width = `${progressBarWidth}%`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>['annualHiresSlider', 'flagRateSlider', 'costBadHireSlider', 'disqualificationRateSlider', 'costPerScreenSlider', 'annualFeeSlider'].forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const slider = document.getElementById(id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if(slider) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const value = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>slider.style.setProperty('--value', `${value}%`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const setupInputSync = (sliderId, inputId) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const slider = document.getElementById(sliderId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const input = document.getElementById(inputId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>slider.addEventListener('input', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>input.value = slider.value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>calculateROI();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.addEventListener('input', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let value = parseFloat(input.value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>value = Math.max(parseFloat(slider.min), Math.min(parseFloat(slider.max), value));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Do not force the input value back to the slider's step, just update the slider</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>slider.value = value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>calculateROI();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>['annualHires', 'flagRate', 'costBadHire', 'disqualificationRate', 'costPerScreen', 'annualFee'].forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setupInputSync(`${id}Slider`, `${id}Input`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('resetBtn').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const defaults = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>annualHires: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flagRate: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>costBadHire: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>disqualificationRate: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>costPerScreen: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>annualFee: 0</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Object.keys(defaults).forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById(`${id}Input`).value = defaults[id];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById(`${id}Slider`).value = defaults[id];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>['firstNameInput', 'lastNameInput', 'companyInput'].forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById(id).value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>})</p>
+<p class="p1"><span class="Apple-converted-space">                </span>calculateROI();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('exportCsvBtn').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flagRatePercent = parseFloat(document.getElementById('flagRateInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualHires = parseFloat(document.getElementById('annualHiresInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flaggedCandidates = Math.round(annualHires * (flagRatePercent / 100));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const disqualificationRatePercent = parseFloat(document.getElementById('disqualificationRateInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const costBadHire = parseFloat(document.getElementById('costBadHireInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const costPerScreen = parseFloat(document.getElementById('costPerScreenInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualFee = parseFloat(document.getElementById('annualFeeInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const hiresAvoided = Math.round(flaggedCandidates * (disqualificationRatePercent / 100));</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualRisk = hiresAvoided * costBadHire;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const totalInvestment = (annualHires * costPerScreen) + annualFee;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let netSavings = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let roi = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (totalInvestment &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netSavings = annualRisk - totalInvestment;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roi = (netSavings / totalInvestment) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const data = [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Metric', 'Value'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Annual Screens', document.getElementById('annualHiresInput').value],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Candidates Flagged for Misconduct (%)', flagRatePercent],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Financial Impact of a Single Bad Hire ($)', document.getElementById('costBadHireInput').value],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Disqualification Rate (%)', document.getElementById('disqualificationRateInput').value],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Cost Per Screen ($)', document.getElementById('costPerScreenInput').value],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Annual Fees ($)', document.getElementById('annualFeeInput').value],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['---Calculated Results---', ''],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Flagged Candidates', flaggedCandidates],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Avoided Hires', hiresAvoided],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Annual Financial Risk ($)', annualRisk],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Total Investment ($)', totalInvestment],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['Net Annual Savings ($)', netSavings],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['ROI (%)', roi.toFixed(2)]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const csv = data.map(row =&gt; row.join(',')).join('\n');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const link = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.href = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.download = 'social_media_screening_roi.csv';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.click();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const personalizationInputs = ['firstNameInput', 'lastNameInput', 'companyInput'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>personalizationInputs.forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById(id).addEventListener('input', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById(id).classList.remove('border-red-500');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('pdfError').textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>})</p>
+<p class="p1"><span class="Apple-converted-space">            </span>})</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('generatePdfBtn').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// --- Validation ---</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pdfError = document.getElementById('pdfError');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pdfError.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let hasError = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>personalizationInputs.forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const input = document.getElementById(id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!input.value.trim()) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>input.classList.add('border-red-500');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>hasError = true;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>input.classList.remove('border-red-500');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (hasError) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pdfError.textContent = 'Please fill out all fields to generate the report.';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// --- PDF Generation ---</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const { jsPDF } = window.jspdf;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const doc = new jsPDF('p', 'pt', 'letter');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const today = new Date().toLocaleDateString('en-US');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// --- Get all data ---</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualHires = parseFloat(document.getElementById('annualHiresInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flagRatePercent = parseFloat(document.getElementById('flagRateInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const costBadHire = parseFloat(document.getElementById('costBadHireInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const disqualificationRatePercent = parseFloat(document.getElementById('disqualificationRateInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const costPerScreen = parseFloat(document.getElementById('costPerScreenInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualFee = parseFloat(document.getElementById('annualFeeInput').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const firstName = document.getElementById('firstNameInput').value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lastName = document.getElementById('lastNameInput').value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const companyName = document.getElementById('companyInput').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flaggedCandidates = Math.round(annualHires * (flagRatePercent / 100));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const hiresAvoided = Math.round(flaggedCandidates * (disqualificationRatePercent / 100));</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const annualRisk = hiresAvoided * costBadHire;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const totalInvestment = (annualHires * costPerScreen) + annualFee;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let netSavings = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let roi = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (totalInvestment &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netSavings = annualRisk - totalInvestment;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roi = (netSavings / totalInvestment) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// --- Generate Chart Image ---</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const canvas = document.getElementById('pdfChartCanvas');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const ctx = canvas.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['Annual Risk', 'Investment', 'Net Savings'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>data: [annualRisk, totalInvestment, netSavings],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>backgroundColor: [</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'#ea580c', // Orange for Risk</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>'#2563eb', // Blue for Investment</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>netSavings &lt; 0 ? '#dc2626' : '#16a34a' // Red for negative Net, Green for positive</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderWidth: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderRadius: 4,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>animation: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>duration: 0</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>responsive: false,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>maintainAspectRatio: true,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>scales: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>y: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>beginAtZero: true,</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>ticks: {</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>callback: value =&gt; formatCurrency(value).replace(/,000$/, 'k')</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>legend: { display: false },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>tooltip: { enabled: false }</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const chartImage = canvas.toDataURL('image/png');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const chart = Chart.getChart(ctx);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (chart) {</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>chart.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// --- Build PDF Document ---</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pageW = doc.internal.pageSize.getWidth();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pageH = doc.internal.pageSize.getHeight();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const margin = 40;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let y = margin;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Header</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(18);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#1f2a44');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text('The True Cost of Workplace Misconduct &amp; Reputational Risk', pageW / 2, y, { align: 'center' });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y += 14;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'normal');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#6b7280');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text(`An ROI Calculator for Social Media Screening | Prepared for: ${firstName} ${lastName}, ${companyName} | Generated on: ${today}`, pageW / 2, y, { align: 'center' });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y += 30;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Key Results</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const keyResultBoxWidth = (pageW - (margin * 2) - 20) / 3;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Box 1: Annual Risk</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFillColor('#fff7ed'); // Orange bg</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.roundedRect(margin, y, keyResultBoxWidth, 50, 3, 3, 'F');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#4b5563');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text('Annual Financial Risk', margin + 15, y + 18);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(22);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#ea580c'); // Orange text</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text(formatCurrency(annualRisk), margin + 15, y + 38);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Box 2: Investment</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const box2x = margin + keyResultBoxWidth + 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFillColor('#eff6ff'); // Blue bg</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.roundedRect(box2x, y, keyResultBoxWidth, 50, 3, 3, 'F');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#4b5563');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text('Screening Investment', box2x + 15, y + 18);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(22);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#2563eb'); // Blue text</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text(formatCurrency(totalInvestment), box2x + 15, y + 38);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Box 3: Net Savings</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const box3x = margin + (keyResultBoxWidth + 10) * 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFillColor(netSavings &lt; 0 ? '#fef2f2' : '#f0fdf4'); // Red or Green bg</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.roundedRect(box3x, y, keyResultBoxWidth, 50, 3, 3, 'F');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#4b5563');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text('Net Savings', box3x + 15, y + 18);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(22);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor(netSavings &lt; 0 ? '#dc2626' : '#16a34a'); // Red or Green text</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text(formatCurrency(netSavings), box3x + 15, y + 38);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>y += 70;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Two Column Layout</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const col1 = margin;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const col2 = pageW / 2 + 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const colWidth = pageW / 2 - margin - 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let y1 = y;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let y2 = y;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Left Column: Inputs</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(11);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#1f2a44');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text('Assumptions &amp; Inputs', col1, y1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y1 += 18;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const addLineLeft = (label, value, startY) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setFontSize(9);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setFont('helvetica', 'normal');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setTextColor('#4b5563');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.text(label, col1, startY);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setTextColor('#1f2a44');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.text(value, col1 + colWidth, startY, { align: 'right' });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return startY + 16;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y1 = addLineLeft('Annual Screens:', String(annualHires.toLocaleString()), y1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y1 = addLineLeft('Candidates Flagged (%):', `${flagRatePercent}%`, y1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y1 = addLineLeft('Disqualification Rate (%):', `${disqualificationRatePercent}%`, y1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y1 = addLineLeft('Impact of Single Bad Hire:', formatCurrency(costBadHire), y1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y1 = addLineLeft('Cost Per Screen:', formatCurrency(costPerScreen), y1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y1 = addLineLeft('Annual Fees:', formatCurrency(annualFee), y1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Right Column: Summary</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(11);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#1f2a44');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text('Financial Summary', col2, y2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 += 18;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const addLineRight = (label, value, startY, color = '#1f2a44') =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setFontSize(9);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setFont('helvetica', 'normal');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setTextColor('#4b5563');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.text(label, col2, startY);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.setTextColor(color);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.text(value, col2 + colWidth, startY, { align: 'right' });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return startY + 16;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 = addLineRight('Flagged Candidates:', String(flaggedCandidates.toLocaleString()), y2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 = addLineRight('Hires Avoided:', String(hiresAvoided.toLocaleString()), y2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setDrawColor('#e5e7eb');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.line(col2, y2, col2 + colWidth, y2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 += 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 = addLineRight('Annual Financial Risk:', formatCurrency(annualRisk), y2, '#ea580c');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 = addLineRight('Screening Investment:', formatCurrency(totalInvestment), y2, '#2563eb');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 = addLineRight('Net Annual Savings:', formatCurrency(netSavings), y2, netSavings &lt; 0 ? '#dc2626' : '#16a34a');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 = addLineRight('Return on Investment (ROI):', `${roi.toFixed(2)}%`, y2, netSavings &lt; 0 ? '#dc2626' : '#1f2a44');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>y2 += 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const chartHeight = colWidth / 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.addImage(chartImage, 'PNG', col2, y2, colWidth, chartHeight);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>y = Math.max(y1, y2 + chartHeight) + 35;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// What this means for [Company]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(11);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'bold');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#1f2a44');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text(`What this means for ${companyName}`, margin, y);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y += 15;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(9);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFont('helvetica', 'normal');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#374151');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const bullet = '\u2022';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const narrativeLines = [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`Without intervention, ${companyName} risks hiring or retaining approximately ${hiresAvoided.toLocaleString()} individual${hiresAvoided === 1 ? '' : 's'} whose online activity shows a high potential for misconduct or toxic behavior. This translates into a direct and avoidable financial liability of ${formatCurrency(annualRisk)} annually.`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`By implementing a modern screening solution, a strategic annual investment of ${formatCurrency(totalInvestment)} allows your organization to proactively identify these critical risks before they can impact your workplace and brand.`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`This proactive strategy translates directly to the bottom line. After accounting for the screening investment, ${companyName} stands to realize a net annual savings of ${formatCurrency(netSavings)}, turning a significant liability into a financial gain.`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`This powerful ${roi.toFixed(2)}% return on investment extends beyond the balance sheet. It represents a crucial step in safeguarding the reputation of ${companyName}, fostering a safer workplace, and protecting the integrity of your team and culture from the inside out.`</p>
+<p class="p1"><span class="Apple-converted-space">                </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>narrativeLines.forEach(line =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.text(bullet, margin, y + 3, {});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const splitText = doc.splitTextToSize(line, pageW - (margin * 2) - 10);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>doc.text(splitText, margin + 10, y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y += (splitText.length * 10) + 8;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Footer Disclaimer</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const disclaimer = "For demonstration and estimation purposes only. The accuracy of this calculator and its report is not guaranteed.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setFontSize(8);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.setTextColor('#6b7280');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.text(disclaimer, pageW / 2, pageH - 20, { align: 'center' });</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>doc.save('Social_Media_Screening_ROI_Report.pdf');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateROI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
